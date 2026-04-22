@@ -1,0 +1,19 @@
+# TransAuct - Infinityfree .htaccess
+Options -Indexes
+
+# PHP settings
+php_flag display_errors off
+php_flag log_errors on
+php_value error_reporting 0
+
+# Character encoding
+AddDefaultCharset UTF-8
+
+# Prevent direct access to includes
+<FilesMatch "^(db|header|footer)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow index.php as default
+DirectoryIndex index.php index.html
